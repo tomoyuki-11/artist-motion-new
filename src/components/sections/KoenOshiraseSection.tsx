@@ -2,7 +2,8 @@
 
 // import { useState, useEffect } from "react"; // ← CountdownBadge で使用
 // import { AnimatedSection } from "@/components/AnimatedSection"; // ← 次回公演時に復元
-import { CrossFadeBackground } from "@/components/CrossFadeBackground";
+// import { CrossFadeBackground } from "@/components/CrossFadeBackground"; // ← クロスフェードに戻す場合は復元
+import { AutoplayVideo } from "@/components/AutoplayVideo";
 
 /* ↓ 次回公演時に復元してください（"use client" と useState/useEffect のインポートも戻すこと）
 function CountdownBadge() {
@@ -55,8 +56,27 @@ function CountdownBadge() {
 
 export function KoenOshiraseSection() {
   return (
-    <section className="relative w-full overflow-hidden" style={{ marginBottom: "-1px" }}>
-      <CrossFadeBackground />
+    <section className="relative w-full overflow-hidden bg-slate-900" style={{ marginBottom: "-1px" }}>
+      {/* <CrossFadeBackground /> ← クロスフェードに戻す場合は復元 */}
+
+      {/* 移転のお知らせ */}
+      <div className="container max-w-5xl py-8 md:py-12 text-center">
+        <p className="text-base md:text-2xl font-bold text-white leading-relaxed font-koen">
+          丹波市山南町器械体操教室と風舞流曲技太鼓は
+          <br className="md:hidden" />
+          円応教、五法閣ホールに移転しました。
+        </p>
+      </div>
+
+      {/* 動画（900x720 の比率で高さ固定） */}
+      <div className="mx-auto w-full md:max-w-3xl md:pb-12">
+        <div className="relative w-full" style={{ paddingTop: "80%" }}>
+          <AutoplayVideo
+            src="/videos/ennokyo_taiso.mp4"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+        </div>
+      </div>
 
       {/* ↓ 次回公演時に復元してください
       <div className="relative z-10 container max-w-5xl">
